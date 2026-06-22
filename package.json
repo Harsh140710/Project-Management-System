@@ -1,0 +1,17 @@
+{
+    "name": "project-managment-system",
+    "module": "index.ts",
+    "type": "module",
+    "private": true,
+    "main": "index.ts",
+    "scripts": {
+        "dev": "node --watch index.ts",
+        "start": "node index.ts"
+    },
+    "devDependencies": {
+        "@types/bun": "latest"
+    },
+    "peerDependencies": {
+        "typescript": "^5"
+    }
+}
