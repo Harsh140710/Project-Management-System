@@ -5,13 +5,39 @@
     "private": true,
     "main": "index.ts",
     "scripts": {
-        "dev": "node --watch index.ts",
-        "start": "node index.ts"
+        "dev": "nodemon --watch src --ext ts --exec tsx src/index.ts",
+        "start": "node src/index.ts"
     },
     "devDependencies": {
-        "@types/bun": "latest"
+        "@types/bun": "latest",
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.0.0",
+        "express": "^5.2.1",
+        "pg": "^8.22.0",
+        "prisma": "6",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.22.4"
     },
     "peerDependencies": {
         "typescript": "^5"
+    },
+    "dependencies": {
+        "@prisma/client": "6",
+        "@types/bcrypt": "^6.0.0",
+        "@types/cookie-parser": "^1.4.10",
+        "@types/cors": "^2.8.19",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/nodemailer": "^8.0.1",
+        "@types/pg": "^8.20.0",
+        "bcrypt": "^6.0.0",
+        "cookie-parser": "^1.4.7",
+        "cors": "^2.8.6",
+        "dotenv": "^17.4.2",
+        "jsonwebtoken": "^9.0.3",
+        "mailgen": "^2.0.34",
+        "mailtrap": "^4.6.1",
+        "nodemailer": "^9.0.1",
+        "nodemon": "^3.1.14",
+        "zod": "^4.4.3"
     }
 }
