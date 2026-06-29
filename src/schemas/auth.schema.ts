@@ -40,3 +40,38 @@ export const loginUserSchema = z.object({
 });
 
 export type LoginUserInput = z.infer<typeof loginUserSchema>;
+
+export const userChangeCurrentPasswordSchema = z.object({
+    oldPassword: z
+        .string("Old Password is required")
+        .trim()
+        .min(6, "Password must be at least 6 characters"),
+
+    newPassword: z
+        .string("New Password is required")
+        .trim()
+        .min(6, "Password must be at least 6 characters"),
+});
+
+export type userChangeCurrentPasswordInput = z.infer<
+    typeof userChangeCurrentPasswordSchema
+>;
+
+export const userForgotPasswordSchema = z.object({
+    email: z
+        .string("Email is required")
+        .email("Invalid email address")
+        .trim()
+        .toLowerCase(),
+});
+
+export type userForgotPasswordInput = z.infer<typeof userForgotPasswordSchema>;
+
+export const userResetForgotPasswordSchema = z.object({
+    newPassword: z
+        .string("New Password is required")
+        .trim()
+        .min(6, "Password must be at least 6 characters"),
+})
+
+export type userResetForgotPasswordInput = z.infer<typeof userResetForgotPasswordSchema>;

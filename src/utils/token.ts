@@ -2,10 +2,19 @@ import jwt from "jsonwebtoken";
 import type { Secret, SignOptions } from "jsonwebtoken";
 import crypto from "crypto";
 
-export const generateAccessToken = (userId: string) => {
-    return jwt.sign({ userId }, process.env.ACCESS_TOKEN_SECRET as Secret, {
-        expiresIn: process.env.ACCESS_TOKEN_EXPIRY as SignOptions["expiresIn"],
-    });
+export const generateAccessToken = (
+    userId: string,
+    email: string,
+    username: string,
+) => {
+    return jwt.sign(
+        { userId: userId, email: email, username: username },
+        process.env.ACCESS_TOKEN_SECRET as Secret,
+        {
+            expiresIn: process.env
+                .ACCESS_TOKEN_EXPIRY as SignOptions["expiresIn"],
+        },
+    );
 };
 
 export const generateRefreshToken = (userId: string) => {
